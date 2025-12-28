@@ -1,9 +1,14 @@
 import json
 import os
 
-class Film:
-    def __init__(self, ad, sure, tur, imdb=0.0, yonetmen="Bilinmiyor"):
+class Varlik:
+    def __init__(self, ad):
         self.ad = ad
+
+
+class Film(Varlik):
+    def __init__(self, ad, sure, tur, imdb=0.0, yonetmen="Bilinmiyor"):
+        super().__init__(ad)
         self.sure = sure
         self.tur = tur
         self.imdb = imdb
@@ -32,9 +37,9 @@ class Film:
         )
 
 
-class Salon:
+class Salon(Varlik):
     def __init__(self, ad, satir_sayisi, koltuk_sayisi):
-        self.ad = ad
+        super().__init__(ad)
         self.satir_sayisi = satir_sayisi
         self.koltuk_sayisi = koltuk_sayisi
 
